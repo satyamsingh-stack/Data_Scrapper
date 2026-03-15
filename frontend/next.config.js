@@ -4,11 +4,11 @@ const nextConfig = {
     return {
       beforeFiles: [
         {
-          source: '/api/:path*',
-          destination: 'http://localhost:5000/api/:path*'
+          source: '/api/leads/:path*',
+          destination: 'http://localhost:5000/api/leads/:path*'
         }
       ]
-    }
+    };
   }
 };
 

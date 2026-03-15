@@ -12,9 +12,18 @@
     "_id": "user_1773563936934_jj9ui98y7",
     "email": "satyam@test.com",
     "name": "satya",
-    "tokens": 0,
+    "tokens": 10,
     "createdAt": "2026-03-15T08:38:56.934Z",
-    "lastExtraction": "2026-03-15T08:43:18.933Z",
+    "lastExtraction": "2026-03-15T09:16:26.944Z",
     "password": "$2a$12$fZGUqdrF/egEv8eFa4TO2.UP2sdAgQ8DoFAUCwLtGg1e7TXahuOKe"
+  },
+  {
+    "_id": "user_1773566366632_u3s2hacsg",
+    "email": "rutu@test.com",
+    "name": "Rutu",
+    "tokens": 0,
+    "createdAt": "2026-03-15T09:19:26.634Z",
+    "lastExtraction": "2026-03-15T09:19:48.972Z",
+    "password": "$2a$12$wjREJ36szUdX0ID5jltKEuk.3otftrUQFSnwVDNjBilQt9CDHBbB2"
   }
 ]

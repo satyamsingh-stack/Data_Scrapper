@@ -64,6 +64,7 @@ passport.deserializeUser(async (id, done) => {
 // Auth routes
 router.post('/signup', authController.signup);
 router.post('/login', authController.login);
+router.post('/admin-login', authController.adminLogin);
 router.get('/me', authController.getMe);
 router.post('/logout', authController.logout);
 

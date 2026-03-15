@@ -2,10 +2,16 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'satyams-ai-secret-key-2024';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || '';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 
 // Generate JWT token
 const generateToken = (userId) => {
   return jwt.sign({ userId }, JWT_SECRET, { expiresIn: '7d' });
+};
+
+const generateAdminToken = () => {
+  return jwt.sign({ userId: 'admin', role: 'admin' }, JWT_SECRET, { expiresIn: '7d' });
 };
 
 // Signup handler
@@ -86,6 +92,41 @@ exports.login = async (req, res) => {
   } catch (error) {
     console.error('Login error:', error);
     res.status(500).json({ error: 'Login failed. Please try again.' });
+  }
+};
+
+// Admin login handler
+exports.adminLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+      return res.status(500).json({ error: 'Admin login is not configured.' });
+    }
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
+
+    if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase() || password !== ADMIN_PASSWORD) {
+      return res.status(401).json({ error: 'Invalid admin credentials' });
+    }
+
+    const token = generateAdminToken();
+    return res.json({
+      message: 'Admin login successful',
+      token,
+      user: {
+        id: 'admin',
+        email: ADMIN_EMAIL,
+        name: 'Admin',
+        tokens: null,
+        role: 'admin'
+      }
+    });
+  } catch (error) {
+    console.error('Admin login error:', error);
+    return res.status(500).json({ error: 'Admin login failed' });
   }
 };
 

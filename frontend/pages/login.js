@@ -51,6 +51,32 @@ export default function Login() {
     window.location.href = 'http://localhost:5000/api/auth/google';
   };
 
+  const handleAdminLogin = async () => {
+    setError('');
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/auth/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Admin login failed');
+      }
+
+      login(data.token, data.user);
+      router.push('/admin');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="container" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div className="card fade-in" style={{ maxWidth: '440px', width: '100%' }}>
@@ -97,6 +123,15 @@ export default function Login() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <button
+          onClick={handleAdminLogin}
+          className="btn btn-secondary"
+          disabled={loading}
+          style={{ width: '100%', marginTop: '12px' }}
+        >
+          {loading ? 'Signing in...' : 'Login as Admin'}
+        </button>
 
         {googleAuthEnabled ? (
           <>
