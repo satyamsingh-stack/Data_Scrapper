@@ -1,0 +1,15 @@
+{
+  "name": "google-maps-leads-saas",
+  "version": "1.0.0",
+  "description": "Google Maps Leads Scraper SaaS",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && npm install && npm start",
+    "frontend": "cd frontend && npm install && npm run dev",
+    "install-deps": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

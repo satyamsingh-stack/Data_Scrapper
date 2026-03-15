@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "user_1773563776285_uf0v5wocw",
+    "email": "test@example.com",
+    "name": "Test User",
+    "tokens": 10,
+    "createdAt": "2026-03-15T08:36:16.285Z",
+    "lastExtraction": null,
+    "password": "$2a$12$b5mkGehqTLurHtciZHXyc.f37sChS/GRkTdcJsJwLNI77ODeTdxHW"
+  },
+  {
+    "_id": "user_1773563936934_jj9ui98y7",
+    "email": "satyam@test.com",
+    "name": "satya",
+    "tokens": 0,
+    "createdAt": "2026-03-15T08:38:56.934Z",
+    "lastExtraction": "2026-03-15T08:43:18.933Z",
+    "password": "$2a$12$fZGUqdrF/egEv8eFa4TO2.UP2sdAgQ8DoFAUCwLtGg1e7TXahuOKe"
+  }
+]
